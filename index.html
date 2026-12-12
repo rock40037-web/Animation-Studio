@@ -43,6 +43,11 @@
       <label class="control-label" for="voice-rate">Speaking speed <b id="voice-rate-value">0.95×</b></label>
       <input id="voice-rate" type="range" min="0.7" max="1.2" step="0.05" value="0.95">
       <div class="voice-actions"><button id="speak" class="small-button" type="button">▶ PREVIEW VOICE</button><button id="stop-voice" class="small-button" type="button">■ STOP</button></div>
+      <label class="control-label" for="audio-file">Import generated Hindi voice (MP3/WAV)</label><input id="audio-file" type="file" accept="audio/*">
+      <audio id="narration-audio" preload="auto"></audio>
+      <div class="voice-actions"><button id="play-audio" class="small-button" type="button">▶ PLAY AUDIO</button><button id="stop-audio" class="small-button" type="button">■ STOP AUDIO</button></div>
+      <label class="control-label" for="caption-text">Caption text</label><input id="caption-text" type="text" value="Meet the gentle giant." placeholder="Hindi caption...">
+      <button id="apply-caption" class="small-button" type="button">UPDATE ON-SCREEN CAPTION</button>
       <p class="hint" id="voice-hint">Uses Hindi voices available on this device/browser. This is a preview voice, not a neural studio voice.</p>
       <div class="inspector-divider"></div><div class="section-kicker">INTERACTION</div><div class="module-row"><span>Drag / scroll</span><span class="coming">ORBIT + ZOOM</span></div><div class="module-row"><span>Scroll</span><span class="coming">ZOOM</span></div><div class="module-row"><span>Camera button</span><span class="coming">3 CAMERA VIEWS</span></div>
     </aside>
