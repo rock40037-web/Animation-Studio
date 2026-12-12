@@ -252,8 +252,8 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   let playing=true,elapsed=0,speed=1,brightness=1,activeScene=0,last=performance.now(),recording=false,recorder,chunks=[];
   let cameraMode=0,dragging=false,lastX=0,lastY=0,azimuth=0,elevation=0;
   const caption=document.getElementById("caption");
-  const readout=document.getElementById("timecode");
   const status=document.getElementById("play-state");
+  const outputStatus=document.querySelector(".ready");
   function updateSize(){
     const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);
     renderer.setSize(w,h,false);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
@@ -275,7 +275,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
   },{passive:true});
 
   function replay(){
-    elapsed=0;elephant.position.set(-12,0,1.1);setDisplay("READY");
+    elapsed=0;elephant.position.set(-12,0,1.1);setDisplay("READY");outputStatus.textContent="READY";
     document.getElementById("scrub").value=0;
     document.getElementById("record-hint").textContent="Records the live 3D canvas as WebM.";
   }
@@ -365,12 +365,12 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     }
     p.needsUpdate=true;
 
-    if(progress>9.3&&progress<11.4){setDisplay("SCANNING");document.getElementById("readout").textContent="SCANNING";document.getElementById("status").textContent="MEASURING LOAD";caption.textContent="The digital platform is measuring the elephant.";}
-    else if(progress>=11.4){setDisplay("5000 KG");document.getElementById("readout").textContent="5000 KG";document.getElementById("status").textContent="SAMPLE READING";caption.textContent="Sample reading: 5,000 kg. Actual elephant weights vary.";}
+    if(progress>9.3&&progress<11.4){setDisplay("SCANNING");document.getElementById("readout").textContent="SCANNING";outputStatus.textContent="MEASURING";caption.textContent="The digital platform is measuring the elephant.";}
+    else if(progress>=11.4){setDisplay("5000 KG");document.getElementById("readout").textContent="5000 KG";outputStatus.textContent="SAMPLE";caption.textContent="Sample reading: 5,000 kg. Actual elephant weights vary.";}
     else if(progress>7){caption.textContent="The elephant settles onto the weighing platform.";}
-    else if(activeScene===0){caption.textContent="Meet the gentle giant — explore the 3D character.";document.getElementById("readout").textContent="STANDBY";}
-    else if(activeScene===1){caption.textContent="Explore the layered jungle, detailed trees and drifting wildlife.";document.getElementById("readout").textContent="JUNGLE VIEW";}
-    else{caption.textContent="Watch the elephant walk with articulated legs and a swinging trunk.";document.getElementById("readout").textContent="WALK CYCLE";}
+    else if(activeScene===0){caption.textContent="Meet the gentle giant — explore the 3D character.";outputStatus.textContent="READY";}
+    else if(activeScene===1){caption.textContent="Explore the layered jungle, detailed trees and drifting wildlife.";outputStatus.textContent="JUNGLE";}
+    else{caption.textContent="Watch the elephant walk with articulated legs and a swinging trunk.";outputStatus.textContent="WALK CYCLE";}
 
     const target=new THREE.Vector3(0,2.25,0);
     const views=[
