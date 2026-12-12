@@ -1,0 +1,129 @@
+{
+  "profile_name": "RG Cinematic Hindi Educational Hybrid",
+  "version": "1.0.0",
+  "reference": {
+    "duration_seconds": 92.57,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "aspect_ratio": "9:16"
+  },
+  "output_defaults": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "container": "mp4",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "captions": true
+  },
+  "visual_style": {
+    "name": "cinematic_2d_3d_hybrid",
+    "environment": "stylized_dimensional_3d",
+    "characters": "expressive_illustrated_2d_or_simplified_3d",
+    "palette": "warm_earth_tones_with_clear_sky_and_water_accents",
+    "lighting": "soft_cinematic_daylight_with_atmospheric_depth",
+    "texture": "detailed_stone_wood_fabric_and_natural_surfaces",
+    "composition": "layered_foreground_midground_background",
+    "originality": "create_new_characters_and_assets; do_not_copy_reference_assets"
+  },
+  "shot_library": [
+    "establishing_wide",
+    "aerial_or_elevated_wide",
+    "medium_two_shot",
+    "group_reaction",
+    "character_close_up",
+    "prop_detail",
+    "low_angle_hero",
+    "over_the_shoulder",
+    "tracking_side_view"
+  ],
+  "camera_moves": [
+    "slow_dolly_in",
+    "dolly_out",
+    "pan_left",
+    "pan_right",
+    "tilt_up",
+    "tilt_down",
+    "tracking_follow",
+    "crane_or_aerial_reveal",
+    "orbit_subtle",
+    "rack_focus_simulated",
+    "static_hold_for_impact"
+  ],
+  "action_principles": [
+    "clear_start_pose",
+    "anticipation",
+    "main_action",
+    "follow_through",
+    "settle",
+    "secondary_motion",
+    "facial_reaction",
+    "prop_contact_and_weight"
+  ],
+  "voice_pack": {
+    "default_preset": "warm_male_hindi_documentary",
+    "selectable_presets": [
+      "warm_male_hindi_documentary",
+      "energetic_male_storyteller",
+      "calm_female_explainer",
+      "dramatic_historical_narrator"
+    ],
+    "language": "hi-IN",
+    "script": "Devanagari",
+    "delivery": "natural_conversational",
+    "controls": [
+      "voice",
+      "speed",
+      "pitch",
+      "emotion",
+      "pause",
+      "pronunciation_notes"
+    ],
+    "policy": "use licensed voices or user-authorized voice references only; never clone a real person's voice without permission"
+  },
+  "sound_layers": [
+    "narration",
+    "dialogue",
+    "foley",
+    "scene_ambience",
+    "music",
+    "impact_sfx"
+  ],
+  "caption_style": {
+    "language": "Hindi",
+    "font_weight": "bold",
+    "fill": "#FFFFFF",
+    "outline": "#111111",
+    "placement": "lower_safe_area",
+    "sync": "phrase_or_word_timed"
+  },
+  "scene_spec_fields": [
+    "scene_id",
+    "duration_seconds",
+    "narration",
+    "emotion",
+    "location",
+    "time_of_day",
+    "characters",
+    "props",
+    "action_beats",
+    "camera_shot",
+    "camera_move",
+    "focus_target",
+    "lighting",
+    "palette",
+    "environment_layers",
+    "sound_cues",
+    "caption_cues",
+    "transition"
+  ],
+  "quality_gates": [
+    "readable_action_without_captions",
+    "character_and_prop_continuity",
+    "purposeful_camera_motion",
+    "anticipation_and_follow_through",
+    "narration_action_caption_sync",
+    "mobile_safe_composition"
+  ]
+}
