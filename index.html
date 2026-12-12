@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#070d1a">
 <title>Rahul's Animation Studio</title>
 <link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -34,7 +35,16 @@
       <label class="control-label" for="brightness">Light intensity <b id="brightness-value">100%</b></label><input id="brightness" type="range" min="60" max="130" step="5" value="100">
       <div class="inspector-divider"></div><div class="section-kicker">OUTPUT</div><div class="output-card"><div class="output-icon">▶</div><div><b>Live 3D canvas</b><small>WebGL real-time preview</small></div><span class="ready">READY</span></div>
       <button id="record" class="record-button">● &nbsp; RECORD WEBM</button><p class="hint" id="record-hint">Record the live 3D canvas as a WebM video. MP4 conversion is a separate export step.</p>
-      <div class="inspector-divider"></div><div class="section-kicker">INTERACTION</div><div class="module-row"><span>Drag</span><span class="coming">ORBIT CAMERA</span></div><div class="module-row"><span>Scroll</span><span class="coming">ZOOM</span></div><div class="module-row"><span>Camera button</span><span class="coming">3 CAMERA VIEWS</span></div>
+      <div class="inspector-divider"></div><div class="section-kicker">HINDI VOICE LAB</div>
+      <label class="control-label" for="narration-text">Narration script</label>
+      <textarea id="narration-text" rows="4" placeholder="Yahan apni Hindi narration likhein...">एक विशाल हाथी धीरे-धीरे जंगल के रास्ते आगे बढ़ा। उसके हर कदम से धरती हल्की-सी कांप उठी।</textarea>
+      <label class="control-label" for="voice-select">Available Hindi voice</label>
+      <select id="voice-select" class="voice-select"><option value="">Loading device voices…</option></select>
+      <label class="control-label" for="voice-rate">Speaking speed <b id="voice-rate-value">0.95×</b></label>
+      <input id="voice-rate" type="range" min="0.7" max="1.2" step="0.05" value="0.95">
+      <div class="voice-actions"><button id="speak" class="small-button" type="button">▶ PREVIEW VOICE</button><button id="stop-voice" class="small-button" type="button">■ STOP</button></div>
+      <p class="hint" id="voice-hint">Uses Hindi voices available on this device/browser. This is a preview voice, not a neural studio voice.</p>
+      <div class="inspector-divider"></div><div class="section-kicker">INTERACTION</div><div class="module-row"><span>Drag / scroll</span><span class="coming">ORBIT + ZOOM</span></div><div class="module-row"><span>Scroll</span><span class="coming">ZOOM</span></div><div class="module-row"><span>Camera button</span><span class="coming">3 CAMERA VIEWS</span></div>
     </aside>
   </main>
   <footer><span>RG ANIMATION STUDIO</span><span>BUILD 0.3.0 • THREE.JS 3D</span><span>MADE FOR CREATION</span></footer>
