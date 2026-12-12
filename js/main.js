@@ -301,10 +301,55 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     });
     title.textContent=titles[activeScene];replay();
   }));
+  const cameraViews=[
+    new THREE.Vector3(0,5.2,16.8),
+    new THREE.Vector3(4.4,4.2,9.6),
+    new THREE.Vector3(0,8.5,19)
+  ];
+  let cameraTweenActive=false;
   document.getElementById("camera").addEventListener("click",()=>{
     cameraMode=(cameraMode+1)%3;
+    const desired=cameraViews[cameraMode].clone().applyAxisAngle(new THREE.Vector3(0,1,0),azimuth);
+    desired.y+=elevation*7;
+    if(window.gsap){
+      cameraTweenActive=true;
+      window.gsap.to(camera.position,{x:desired.x,y:desired.y,z:desired.z,duration:1.15,ease:"power2.inOut",onComplete:()=>cameraTweenActive=false});
+    }else camera.position.copy(desired);
     caption.textContent=["Cinematic wide view","Elephant close-up","Jungle overview"][cameraMode];
   });
+
+  const voiceSelect=document.getElementById("voice-select");
+  const voiceRate=document.getElementById("voice-rate");
+  const voiceHint=document.getElementById("voice-hint");
+  const synth=window.speechSynthesis;
+  let deviceVoices=[];
+  function loadVoices(){
+    if(!synth){voiceSelect.innerHTML='<option value="">Speech synthesis unavailable</option>';voiceHint.textContent="Speech synthesis unavailable in this browser.";return;}
+    deviceVoices=synth.getVoices();
+    const hindi=deviceVoices.filter(v=>/^hi([-_]|$)/i.test(v.lang));
+    const list=hindi.length?hindi:deviceVoices;
+    voiceSelect.innerHTML="";
+    if(!list.length){voiceSelect.innerHTML='<option value="">No device voices found</option>';voiceHint.textContent="No voices found yet. Try reloading after device voices finish loading.";return;}
+    list.forEach(v=>{const o=document.createElement("option");o.value=String(deviceVoices.indexOf(v));o.textContent=v.name+" ("+v.lang+")";voiceSelect.appendChild(o);});
+    voiceHint.textContent=hindi.length+" Hindi voice(s) found. Voice quality depends on the device speech engine.";
+  }
+  if(synth){loadVoices();synth.onvoiceschanged=loadVoices;}
+  voiceRate.addEventListener("input",()=>document.getElementById("voice-rate-value").textContent=Number(voiceRate.value).toFixed(2)+"×");
+  document.getElementById("speak").addEventListener("click",()=>{
+    if(!synth){voiceHint.textContent="Speech synthesis is not supported.";return;}
+    const narration=document.getElementById("narration-text").value.trim();
+    if(!narration){voiceHint.textContent="Pehle narration likhein.";return;}
+    synth.cancel();
+    const utterance=new SpeechSynthesisUtterance(narration);
+    const chosen=deviceVoices[Number(voiceSelect.value)];
+    if(chosen)utterance.voice=chosen;
+    utterance.lang=chosen?.lang||"hi-IN";utterance.rate=Number(voiceRate.value);utterance.pitch=1;utterance.volume=1;
+    utterance.onstart=()=>voiceHint.textContent="Hindi narration preview playing…";
+    utterance.onend=()=>voiceHint.textContent="Preview complete. This voice is not yet mixed into recorded video.";
+    utterance.onerror=()=>voiceHint.textContent="Voice preview failed. Try another available voice.";
+    synth.speak(utterance);
+  });
+  document.getElementById("stop-voice").addEventListener("click",()=>{synth?.cancel();voiceHint.textContent="Voice preview stopped.";});
   recordBtn.addEventListener("click",()=>{
     if(recording){recorder.stop();return;}
     if(!canvas.captureStream||!window.MediaRecorder){
