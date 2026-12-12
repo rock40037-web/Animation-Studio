@@ -380,7 +380,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     ];
     const desired=views[cameraMode].clone().applyAxisAngle(new THREE.Vector3(0,1,0),azimuth);
     desired.y+=elevation*7;
-    camera.position.lerp(desired,.045);camera.lookAt(target);
+    if(!cameraTweenActive)camera.position.lerp(desired,.045);camera.lookAt(target);
     renderer.render(scene,camera);
     document.getElementById("timecode").textContent="00:"+String(Math.floor(elapsed)).padStart(2,"0")+" / 00:12";
   }
