@@ -350,12 +350,39 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     synth.speak(utterance);
   });
   document.getElementById("stop-voice").addEventListener("click",()=>{synth?.cancel();voiceHint.textContent="Voice preview stopped.";});
+  const narrationAudio=document.getElementById("narration-audio");
+  const audioFile=document.getElementById("audio-file");
+  let audioContext=null,audioSource=null,audioDestination=null,audioObjectUrl=null;
+  audioFile.addEventListener("change",()=>{
+    const file=audioFile.files?.[0];if(!file)return;
+    if(audioObjectUrl)URL.revokeObjectURL(audioObjectUrl);
+    audioObjectUrl=URL.createObjectURL(file);narrationAudio.src=audioObjectUrl;
+    try{
+      audioContext=audioContext||new AudioContext();
+      if(!audioSource){
+        audioSource=audioContext.createMediaElementSource(narrationAudio);
+        audioDestination=audioContext.createMediaStreamDestination();
+        audioSource.connect(audioContext.destination);
+        audioSource.connect(audioDestination);
+      }
+      voiceHint.textContent="Audio loaded: "+file.name+". It can be included in the WebM recording.";
+    }catch(err){voiceHint.textContent="Audio loaded, but this browser could not prepare the recording audio track.";}
+  });
+  document.getElementById("play-audio").addEventListener("click",async()=>{
+    try{if(audioContext)await audioContext.resume();await narrationAudio.play();}
+    catch(err){voiceHint.textContent="Select an audio file first, then try play again.";}
+  });
+  document.getElementById("stop-audio").addEventListener("click",()=>{narrationAudio.pause();narrationAudio.currentTime=0;});
+  document.getElementById("apply-caption").addEventListener("click",()=>{
+    const value=document.getElementById("caption-text").value.trim();
+    if(value)caption.textContent=value;
+  });
   recordBtn.addEventListener("click",()=>{
     if(recording){recorder.stop();return;}
     if(!canvas.captureStream||!window.MediaRecorder){
       recordHint.textContent="Canvas recording is not supported in this browser. Try a current desktop Chrome or Edge.";return;
     }
-    const stream=canvas.captureStream(24);let mime="video/webm;codecs=vp9";
+    const stream=canvas.captureStream(24);\n    if(audioDestination)audioDestination.stream.getAudioTracks().forEach(track=>stream.addTrack(track));\n    if(audioContext)audioContext.resume();\n    let mime="video/webm;codecs=vp9";
     if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
     try{
       chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});
@@ -365,10 +392,10 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
         const a=document.createElement("a");a.href=url;a.download="elephant-jungle-3d.webm";a.click();
         setTimeout(()=>URL.revokeObjectURL(url),1500);
         recordBtn.textContent="●  RECORD WEBM";recording=false;
-        recordHint.textContent="3D preview saved as WebM. MP4 conversion is a separate export step.";
+        recordHint.textContent=audioDestination?"WebM saved with imported audio. MP4 conversion is a separate export step.":"Silent WebM saved. Import an MP3/WAV narration to record audio next time.";
       };
       recorder.start();recording=true;recordBtn.textContent="■  STOP & SAVE";
-      recordHint.textContent="Recording the live 3D preview… click stop when finished.";
+      recordHint.textContent=audioDestination?"Recording 3D preview with imported narration audio…":"Recording silent 3D preview… click stop when finished.";
     }catch(e){recordHint.textContent="Recording could not start in this browser.";}
   });
 
