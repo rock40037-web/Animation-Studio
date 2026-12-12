@@ -2,4 +2,3 @@
 .caption-overlay{position:absolute;left:7%;right:7%;bottom:7%;z-index:2;text-align:center;padding:7px 10px;color:#fff;font-weight:900;font-size:clamp(12px,2.2vw,18px);line-height:1.25;letter-spacing:.1px;text-shadow:-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,2px 2px 0 #111,0 3px 8px #000;background:linear-gradient(transparent,#07111b35);pointer-events:none}
 .readout-overlay{position:absolute;top:9%;right:6%;z-index:2;padding:5px 8px;border:1px solid #8dffc488;border-radius:5px;background:#08251dcc;color:#9dffd0;font:700 10px ui-monospace,monospace;letter-spacing:1px;pointer-events:none}
 .preview-tags .small-button{padding:5px 7px;font-size:8px}
-@media(max-width:700px){.caption-overlay{font-size:12px;bottom:6%}.readout-overlay{font-size:8px}}
