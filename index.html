@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070d1a">
+  <title>Rahul's Animation Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">RG</span><span>ANIMATION<span class="cyan">.STUDIO</span><small>CREATIVE CONTROL ROOM</small></span></a>
+    <div class="top-status"><span class="live-dot"></span> LOCAL PREVIEW <span class="status-divider"></span><span id="clock">READY</span></div>
+    <a class="github-link" href="https://github.com/rock40037-web/Animation-Studio" target="_blank" rel="noreferrer">GitHub ↗</a>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar panel">
+      <div class="section-kicker">PROJECT</div>
+      <h1>Elephant<br><span class="muted">Learning Film</span></h1>
+      <div class="project-meta"><span class="pill">9:16 VERTICAL</span><span class="pill">SCENE 01</span></div>
+      <div class="section-kicker scene-heading">SCENES <span>01 / 03</span></div>
+      <button class="scene active" data-scene="0"><span class="scene-number">01</span><span><b>Meet the elephant</b><small>Character introduction</small></span><span class="scene-state">●</span></button>
+      <button class="scene" data-scene="1"><span class="scene-number">02</span><span><b>Forest environment</b><small>Background exploration</small></span><span class="scene-state">○</span></button>
+      <button class="scene" data-scene="2"><span class="scene-number">03</span><span><b>Moving character</b><small>Walk cycle preview</small></span><span class="scene-state">○</span></button>
+      <div class="sidebar-bottom"><div class="section-kicker">WORKFLOW</div><div class="workflow-step"><i>1</i> Build scenes</div><div class="workflow-step"><i>2</i> Add voice & sound</div><div class="workflow-step"><i>3</i> Render video</div></div>
+    </aside>
+
+    <section class="center">
+      <div class="preview-head"><div><div class="section-kicker">CANVAS / LIVE PREVIEW</div><strong id="scene-title">Meet the elephant</strong></div><div class="preview-tags"><span>1080 × 1920</span><span>24 FPS TARGET</span></div></div>
+      <div class="stage-wrap"><div class="stage-frame"><canvas id="scene" width="540" height="960" aria-label="Animated elephant scene preview"></canvas><div class="frame-label">PREVIEW • NOT FINAL RENDER</div></div></div>
+      <div class="transport panel"><button id="play" class="play-button" aria-label="Pause animation">Ⅱ</button><div class="timeline"><div class="timeline-labels"><span id="play-state">PLAYING</span><span id="timecode">00:00 / 00:12</span></div><input id="scrub" type="range" min="0" max="12" step=".1" value="0" aria-label="Scene timeline"></div><button id="restart" class="small-button">↺ RESTART</button></div>
+    </section>
+
+    <aside class="inspector panel"><div class="section-kicker">SCENE CONTROLS</div><h2>Preview settings</h2>
+      <label class="control-label" for="speed">Animation speed <b id="speed-value">1.0×</b></label><input id="speed" type="range" min=".3" max="2" step=".1" value="1">
+      <label class="control-label" for="brightness">Light intensity <b id="brightness-value">100%</b></label><input id="brightness" type="range" min="60" max="130" step="5" value="100">
+      <div class="inspector-divider"></div><div class="section-kicker">OUTPUT</div><div class="output-card"><div class="output-icon">▶</div><div><b>Browser preview</b><small>Live canvas animation</small></div><span class="ready">READY</span></div>
+      <button id="record" class="record-button">● &nbsp; RECORD WEBM</button><p class="hint" id="record-hint">Records the canvas in a browser-supported format. MP4 conversion can be added in the laptop render workflow.</p>
+      <div class="inspector-divider"></div><div class="section-kicker">NEXT MODULES</div><div class="module-row"><span>Hindi voice-over</span><span class="coming">PLANNED</span></div><div class="module-row"><span>Scene builder</span><span class="coming">PLANNED</span></div><div class="module-row"><span>Phone control sync</span><span class="coming">PLANNED</span></div>
+    </aside>
+  </main>
+  <footer><span>RG ANIMATION STUDIO</span><span>BUILD 0.1.0 • STARTER PREVIEW</span><span>MADE FOR CREATION</span></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
