@@ -7,3 +7,8 @@
 .voice-select:focus,#narration-text:focus{border-color:#35d9f5}
 .voice-actions{display:flex;gap:8px;margin-top:10px}
 .voice-actions button{flex:1}
+
+#audio-file{width:100%;font-size:10px;color:#9cb2cc;margin:4px 0 8px}
+#audio-file::file-selector-button{background:#12243a;color:#b9d8ef;border:1px solid #29415d;border-radius:6px;padding:7px;margin-right:8px}
+#caption-text{width:100%;border:1px solid #29415d;border-radius:8px;background:#091525;color:#e8f2ff;padding:9px;font-size:11px;margin:4px 0 8px}
+#apply-caption{width:100%;white-space:normal;line-height:1.4}
