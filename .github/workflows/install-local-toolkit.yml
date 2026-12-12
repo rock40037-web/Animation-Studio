@@ -1,0 +1,43 @@
+name: Install Animation Toolkit on Rahul's PC
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_kokoro:
+        description: Skip downloading the Kokoro model and voice pack
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - scripts/install-animation-toolkit.ps1
+      - tools/package.json
+      - .github/workflows/install-local-toolkit.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install-on-local-windows:
+    runs-on: [self-hosted, windows, x64]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install on connected Windows PC
+        shell: pwsh
+        env:
+          SKIP_KOKORO: ${{ inputs.skip_kokoro }}
+        run: |
+          if ($env:SKIP_KOKORO -eq 'true') {
+            .\scripts\install-animation-toolkit.ps1 -SkipKokoro
+          } else {
+            .\scripts\install-animation-toolkit.ps1
+          }
+      - name: Upload installation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: animation-toolkit-install-report
+          path: ${{ runner.temp }}\..\..\LocalAppData\RahulAnimationStudio\installation-report.json
+          if-no-files-found: ignore
