@@ -1,28 +1,35 @@
 # Rahul's Animation Studio
 
-A lightweight, browser-first animation workspace starter for vertical educational videos.
+A browser-first animation workspace for original 9:16 Hindi educational story videos.
 
-## Current build — 0.1.0
-- Midnight navy studio interface with a 9:16 preview canvas.
-- Animated elephant character with visible legs, head, eye, tusk, trunk and tail.
-- Three selectable scene-preview modes.
-- Play/pause, restart, timeline scrub, speed and lighting controls.
-- Browser canvas recording to WebM where supported.
+## Current live prototype
+- Three.js real-time 3D elephant preview and stylized jungle scene.
+- 9:16 portrait workspace with playback, scene selection, camera preview and browser WebM recording.
+- Hosted on GitHub Pages.
 
-## Run it
-Open `index.html` in a modern desktop browser (Chrome or Edge recommended). No build tools or local AI model are required.
+## Reference benchmark
+The supplied reference is a 92.57-second, 720×1280, 30 fps vertical educational story. Its production language combines expressive illustrated characters, dimensional stylized environments, story-led character actions, purposeful camera reframing, warm cinematic lighting and high-contrast Hindi captions.
 
-## Important limitations
-- This is a local browser preview, not yet a complete video-production pipeline.
-- WebM recording depends on browser MediaRecorder support. MP4 conversion, Hindi voice-over, project saving, cloud sync and phone-to-laptop remote control are not implemented yet.
-- GitHub Pages can host the static interface, but remote control requires a separate realtime backend and authentication.
+See:
+- [Reference video breakdown](docs/REFERENCE_ANALYSIS.md)
+- [Production pipeline and integration plan](docs/PRODUCTION_PIPELINE.md)
+- [Reusable style, camera, action and voice profile](studio/production-profile.json)
 
-## Planned milestones
-1. Scene editor and reusable character/prop library.
-2. Hindi narration and sound timeline.
-3. Export pipeline and MP4 conversion.
-4. Secure phone-to-laptop project sync.
-5. Render queue and project autosave.
+## Planned target pipeline
+Script → scene/shot plan → continuity bible → character and environment assets → animation and camera choreography → Hindi narration → sound design → captions → preview → MP4 export.
+
+## Technology decisions
+- Three.js: already used for the current interactive 3D preview.
+- GSAP: candidate for coordinated camera and action timelines.
+- Remotion browser renderer: candidate for frame-accurate composition and browser export using WebCodecs; not yet integrated.
+- AI4Bharat IndicF5 / Indic Parler-TTS: Hindi neural voice candidates; heavy local model installation is not suitable for the current 4 GB RAM laptop. A hosted provider or browser fallback is needed.
+- Mobile-to-laptop remote control: needs a separate authenticated realtime backend; GitHub Pages alone cannot provide it.
+
+## Important status
+The reference analysis and reusable production profile have been added to the repository. This does **not** mean all planned engines or voice models are installed. The current project remains a prototype: full script-to-video generation, neural Hindi voice, sound mixing, subtitle timing, robust MP4 export, cloud project sync and remote phone control are still pending.
+
+## Hardware-aware approach
+Keep preview quality adjustable and avoid heavy local AI models. Never put API keys or private tokens in this public repository.
 
 ## Project
-Repository: https://github.com/rock40037-web/Animation-Studio
+https://github.com/rock40037-web/Animation-Studio
