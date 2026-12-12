@@ -25,8 +25,8 @@
       <div class="sidebar-bottom"><div class="section-kicker">WORKFLOW</div><div class="workflow-step"><i>1</i> Build 3D scenes</div><div class="workflow-step"><i>2</i> Add voice & sound</div><div class="workflow-step"><i>3</i> Record preview</div></div>
     </aside>
     <section class="center">
-      <div class="preview-head"><div><div class="section-kicker">CANVAS / LIVE 3D PREVIEW</div><strong id="scene-title">Meet the elephant</strong></div><div class="preview-tags"><span>9:16 PORTRAIT</span><span>REAL-TIME 3D</span></div></div>
-      <div class="stage-wrap"><div class="stage-frame"><canvas id="scene" width="540" height="960" aria-label="Interactive 3D elephant in a tropical jungle"></canvas><div class="frame-label">LIVE THREE.JS • DRAG TO ORBIT</div></div></div>
+      <div class="preview-head"><div><div class="section-kicker">CANVAS / LIVE 3D PREVIEW</div><strong id="scene-title">Meet the elephant</strong></div><div class="preview-tags"><span>9:16 PORTRAIT</span><span>REAL-TIME 3D</span><button id="camera" class="small-button" type="button">CAMERA VIEW</button></div></div>
+      <div class="stage-wrap"><div class="stage-frame"><canvas id="scene" width="540" height="960" aria-label="Interactive 3D elephant in a tropical jungle"></canvas><div class="frame-label">LIVE THREE.JS • DRAG TO ORBIT</div><div id="caption" class="caption-overlay" aria-live="polite">Meet the gentle giant.</div><div id="readout" class="readout-overlay">READY</div></div></div>
       <div class="transport panel"><button id="play" class="play-button" aria-label="Pause animation">Ⅱ</button><div class="timeline"><div class="timeline-labels"><span id="play-state">PLAYING</span><span id="timecode">00:00 / 00:12</span></div><input id="scrub" type="range" min="0" max="12" step=".1" value="0" aria-label="Scene timeline"></div><button id="restart" class="small-button">↺ RESTART</button></div>
     </section>
     <aside class="inspector panel"><div class="section-kicker">SCENE CONTROLS</div><h2>Preview settings</h2>
