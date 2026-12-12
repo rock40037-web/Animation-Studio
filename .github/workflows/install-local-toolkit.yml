@@ -39,5 +39,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: animation-toolkit-install-report
-          path: ${{ runner.temp }}\..\..\LocalAppData\RahulAnimationStudio\installation-report.json
+          path: installation-report.json
           if-no-files-found: ignore
