@@ -4,7 +4,7 @@ A browser-first animation workspace for original 9:16 Hindi educational story vi
 
 ## Current live prototype
 - Three.js real-time 3D elephant preview and stylized jungle scene.
-- 9:16 portrait workspace with playback, scene selection, camera preview and browser WebM recording.
+- 9:16 portrait workspace with playback, scene selection, GSAP-powered cinematic camera transitions and browser WebM recording.\n- Hindi narration preview using device/browser speech voices, selectable installed voices and speed control.\n- Import an externally generated MP3/WAV narration, mix it into WebM recording, and edit the on-screen caption.
 - Hosted on GitHub Pages.
 
 ## Reference benchmark
