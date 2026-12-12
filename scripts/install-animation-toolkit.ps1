@@ -81,5 +81,6 @@ $report = [ordered]@{
 }
 $reportFile = Join-Path $data 'installation-report.json'
 $report | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 $reportFile
+$report | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 (Join-Path $root 'installation-report.json')
 Say "Completed. Verification report: $reportFile"
 Get-Content $reportFile
