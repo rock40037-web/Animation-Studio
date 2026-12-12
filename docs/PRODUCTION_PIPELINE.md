@@ -16,7 +16,7 @@ Create original 9:16 Hindi educational story videos with a cinematic 2D/3D hybri
 10. **Export** — 1080×1920, 30 fps MP4 (H.264/AAC) when supported by the browser/device; preserve project and audio assets separately.
 
 ## Recommended technology layers
-- **Current live preview:** Three.js in the browser. It is already used by the current studio for a real-time 3D elephant preview.
+- **Current live preview:** Three.js in the browser. It is already used by the current studio for a real-time 3D elephant preview.\n- **Camera choreography:** GSAP 3.15 is now loaded from jsDelivr and drives smooth transitions between the three camera views.\n- **Hindi voice preview:** Web Speech API is integrated. It lists device-provided voices (prioritizing Hindi) and supports rate adjustment. Availability and quality vary by device.\n- **Narration audio:** users can import an MP3/WAV file; Web Audio API routes it into the WebM recording stream. This is the practical route for externally generated neural narration until a hosted TTS provider is configured.\n- **Captions:** manual on-screen caption editing is available; automatic word-level timing is not yet implemented.
 - **Scene animation:** Three.js animation system for 3D objects/rigs; GSAP can coordinate timelines and camera moves. Keep models and scene complexity adjustable for low-memory devices.
 - **Video composition/rendering:** evaluate Remotion's browser-side renderer (WebCodecs) for React compositions and audio/video export. It runs in the browser and avoids a rendering server, but is subject to browser API support and device performance. This is a candidate integration, not yet installed.
 - **Hindi TTS:** evaluate AI4Bharat IndicF5 or Indic Parler-TTS as quality candidates. These are model-based systems with substantial Python/PyTorch/model dependencies; they are not suitable for direct installation on the user's 4 GB RAM laptop. Prefer a hosted inference endpoint or a user-provided generated audio file. A browser speech-synthesis fallback can be used for previews, but should not be represented as a premium neural voice.
@@ -36,5 +36,5 @@ Create original 9:16 Hindi educational story videos with a cinematic 2D/3D hybri
 - Keep original project files, generated audio and licensed assets traceable.
 
 ## Current implementation status
-- Implemented: static GitHub Pages studio, Three.js preview scene, basic playback controls and browser WebM recording.
-- Not implemented: script-to-shot generation, reusable character rig editor, full scene timeline, Hindi neural TTS, SFX/music mixer, caption editor, reliable MP4 export, project persistence, secure phone control or cloud rendering.
+- Implemented: static GitHub Pages studio, Three.js preview scene, basic playback controls, GSAP camera transitions, device Hindi speech preview, imported narration audio in WebM recording, manual caption editing and browser WebM recording.
+- Not implemented: AI script-to-shot generation, reusable character rig editor, full scene timeline, premium hosted Hindi neural TTS, multi-track SFX/music mixer, automatic caption timing, reliable MP4 export, project persistence, secure phone control or cloud rendering.
