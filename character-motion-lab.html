@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070d1a"><title>Character Motion Lab · RG Animation Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#070d1a;--panel:#101d30;--line:#1c3048;--cyan:#35d9f5;--text:#e8f2ff;--muted:#8295ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102542,#070d1a 58%);color:var(--text);font:14px/1.45 Inter,system-ui,Segoe UI,sans-serif}
+header{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#080f1de8}
+.brand{font-weight:850;letter-spacing:1.4px}.brand b{color:var(--cyan)}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px}
+a{color:var(--cyan);text-decoration:none}.layout{max-width:1250px;margin:auto;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}
+.panel{background:linear-gradient(155deg,#101d30,#0b1423);border:1px solid var(--line);border-radius:13px;padding:16px;box-shadow:0 14px 40px #0003}
+.kicker{font-size:10px;color:#7890ad;letter-spacing:1.8px;font-weight:700}.stagebox{display:flex;justify-content:center;align-items:center;min-height:650px;margin-top:12px;background:radial-gradient(ellipse,#132a43,#0a1424 70%);border:1px solid var(--line);border-radius:12px;padding:14px}
+canvas{height:min(76vh,760px);max-width:100%;aspect-ratio:9/16;background:#f7f2e9;border:1px solid #45627b;border-radius:8px;box-shadow:0 15px 45px #0008;display:block}
+.transport{display:flex;align-items:center;gap:12px;margin-top:12px}.btn{background:#12243a;color:#b9d8ef;border:1px solid #29415d;padding:10px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:10px;letter-spacing:.8px}.btn.primary{background:linear-gradient(135deg,#22c9ed,#3477ff);color:#04101e;border:0}.timeline{flex:1}.timeline small{display:flex;justify-content:space-between;color:var(--muted);font:10px ui-monospace,monospace}
+label{display:block;color:#a8bad0;font-size:11px;margin:17px 0 7px}input[type=range]{width:100%;accent-color:var(--cyan)}input[type=file]{width:100%;font-size:10px;color:#9cb2cc}
+.stat{padding:10px;background:#0b1829;border:1px solid #203a53;border-radius:8px;margin-top:12px;font-size:11px;color:#a9bad0}.stat strong{color:var(--cyan)}.hint{font-size:10px;color:var(--muted);line-height:1.6}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.actions .btn{width:100%}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:10px}.stagebox{min-height:0}.stagebox canvas{height:min(68vh,650px)}header{padding:0 12px}}
+</style></head>
+<body>
+<header><div class="brand">RG ANIMATION<b>.STUDIO</b><small>CHARACTER MOTION LAB · REFERENCE-LOCKED</small></div><a href="index.html">← MAIN STUDIO</a></header>
+<main class="layout">
+<section><div class="kicker">LIVE CHARACTER PREVIEW / 9:16</div><div class="stagebox"><canvas id="stage" width="720" height="1280"></canvas></div>
+<div class="panel transport"><button class="btn primary" id="play">Ⅱ PAUSE</button><div class="timeline"><small><span id="state">PLAYING · INTRO</span><span id="clock">00:00 / 00:16</span></small><input id="scrub" type="range" min="0" max="16" step=".01" value="0"></div><button class="btn" id="restart">↺ RESTART</button></div></section>
+<aside class="panel"><div class="kicker">SOURCE & MOTION</div><h2 style="font-size:17px;margin:8px 0">Reference-locked rig</h2>
+<label for="source">Load the supplied character sheet</label><input id="source" type="file" accept="image/*">
+<p class="hint">Choose the exact uploaded character image. The page uses its original pixels and the four drawn expression poses; it does not redraw or redesign the character.</p>
+<div class="stat">SOURCE <strong id="sourceState">WAITING FOR IMAGE</strong></div>
+<label for="speed">Animation speed <b id="speedVal" style="float:right;color:var(--cyan)">1.0×</b></label><input id="speed" type="range" min=".5" max="1.8" step=".1" value="1">
+<div class="kicker" style="margin-top:24px">ACTION SEQUENCE</div>
+<div class="stat">01 · Full-body mischievous pose / hand-rub stance</div>
+<div class="stat">02 · Side-eye smug grin / head close-up</div>
+<div class="stat">03 · Excited pointing gesture</div>
+<div class="stat">04 · Eyes-closed big laugh</div>
+<div class="stat">05 · Warm cheerful smile / settle</div>
+<div class="actions"><button class="btn" data-jump="0">01 INTRO</button><button class="btn" data-jump="7">02 POINT</button><button class="btn" data-jump="10">03 LAUGH</button><button class="btn" data-jump="13">04 SMILE</button></div>
+<div class="kicker" style="margin-top:24px">OUTPUT</div><button class="btn primary" id="record" style="width:100%;margin-top:10px">● RECORD WEBM</button><p class="hint" id="recordHint">Records the animated canvas at 30 FPS. Browser saves a WebM file.</p>
+<p class="hint">Art fidelity note: the reference sheet contains five authored still poses, not separate limb layers or in-between drawings. This animation preserves those exact drawings and animates their timing, framing, scale, tilt and transitions. It does not fabricate new hand, mouth or leg anatomy between poses.</p>
+</aside></main>
+<script>
+(()=> {
+const canvas=document.getElementById('stage'),ctx=canvas.getContext('2d',{alpha:false});
+const source=document.getElementById('source'),sourceState=document.getElementById('sourceState');
+const playBtn=document.getElementById('play'),scrub=document.getElementById('scrub'),speedInput=document.getElementById('speed');
+const state=document.getElementById('state'),clock=document.getElementById('clock'),recordBtn=document.getElementById('record'),recordHint=document.getElementById('recordHint');
+let img=null,clean=null,playing=true,time=0,speed=1,last=performance.now(),recorder=null,chunks=[],recording=false;
+const D=16,cream='#f7f2e9';
+const poses=[
+ {name:'INTRO · FULL BODY',box:[42,0,555,1510],kind:'body',start:0,end:4.1},
+ {name:'SMUG GRIN · CLOSE-UP',box:[610,0,510,390],kind:'face',start:4.1,end:7.0},
+ {name:'EXCITED POINT',box:[610,390,510,365],kind:'face',start:7.0,end:10.0},
+ {name:'BIG LAUGH',box:[610,745,510,320],kind:'face',start:10.0,end:13.0},
+ {name:'CHEERFUL SETTLE',box:[610,1060,510,465],kind:'face',start:13.0,end:16}
+];
+function cleanImage(image){
+ const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;
+ const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(image,0,0);
+ const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+ for(let i=0;i<p.length;i+=4){
+  const max=Math.max(p[i],p[i+1],p[i+2]),min=Math.min(p[i],p[i+1],p[i+2]);
+  if(min>241 && max-min<13)p[i+3]=0;
+ }
+ x.putImageData(d,0,0);return c;
+}
+function loadFile(file){
+ if(!file)return;const url=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{img=im;clean=cleanImage(im);sourceState.textContent=im.naturalWidth+'×'+im.naturalHeight+' · READY';time=0;};
+ im.onerror=()=>sourceState.textContent='IMAGE LOAD FAILED';im.src=url;
+}
+source.addEventListener('change',e=>loadFile(e.target.files[0]));
+function currentPose(t){return poses.find(p=>t>=p.start&&t<p.end)||poses[0];}
+function drawCover(src,sx,sy,sw,sh,dx,dy,dw,dh,alpha=1){
+ ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(src,sx,sy,sw,sh,dx,dy,dw,dh);ctx.restore();
+}
+function ease(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);}
+function render(t){
+ ctx.fillStyle=cream;ctx.fillRect(0,0,720,1280);
+ const pose=currentPose(t),idx=poses.indexOf(pose),local=(t-pose.start)/(pose.end-pose.start);
+ const fade=Math.min(1,local/.22,(1-local)/.18);
+ // warm paper grain and a soft grounding shadow
+ ctx.save();ctx.globalAlpha=.08;for(let i=0;i<45;i++){const x=(i*137)%720,y=(i*271)%1280;ctx.fillStyle='#8b765e';ctx.fillRect(x,y,1,1)}ctx.restore();
+ if(!clean){ctx.fillStyle='#334b63';ctx.font='bold 26px system-ui';ctx.textAlign='center';ctx.fillText('LOAD THE CHARACTER SHEET TO START',360,620);return;}
+ const [sx,sy,sw,sh]=pose.box;
+ const body=pose.kind==='body';
+ const maxW=body?490:660,maxH=body?1120:720;
+ const scale=Math.min(maxW/sw,maxH/sh);
+ const dw=sw*scale,dh=sh*scale;
+ const enter=ease(Math.min(1,local/.28)),exit=ease(Math.max(0,(local-.72)/.28));
+ const zoom=body?1+Math.sin(t*2.1)*.012:1.025+Math.sin(t*1.7)*.012;
+ const bob=body?Math.sin(t*4.2)*9:Math.sin(t*3.2)*5;
+ const tilt=body?Math.sin(t*2.5)*.018:Math.sin(t*2.2)*.012;
+ const x=360-dw/2+(body?Math.sin(t*1.1)*8:0),y=body?90+bob:280+bob;
+ ctx.save();ctx.translate(360,640);ctx.rotate(tilt);ctx.scale(zoom,zoom);ctx.translate(-360,-640);
+ ctx.shadowColor='rgba(35,27,19,.18)';ctx.shadowBlur=24;ctx.shadowOffsetY=12;
+ drawCover(clean,sx,sy,sw,sh,x, y, dw,dh,Math.max(.2,Math.min(1,fade)));
+ ctx.restore();
+ // subtle cinematic camera push and hold; no generated facial details
+ ctx.save();ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(0,0,720,12);ctx.restore();
+ ctx.fillStyle='#6b6258';ctx.font='600 16px ui-monospace,monospace';ctx.textAlign='left';ctx.fillText('RG CHARACTER STUDY',28,42);
+ ctx.textAlign='right';ctx.fillText(String(idx+1).padStart(2,'0')+' / 05',690,42);
+}
+function tick(now){
+ const dt=Math.min((now-last)/1000,.05);last=now;
+ if(playing){time=Math.min(D,time+dt*speed);if(time>=D){time=0;}}
+ render(time);scrub.value=time;
+ const p=currentPose(time);state.textContent=(playing?'PLAYING':'PAUSED')+' · '+p.name;
+ clock.textContent='00:'+String(Math.floor(time)).padStart(2,'0')+' / 00:16';
+ requestAnimationFrame(tick);
+}
+playBtn.addEventListener('click',()=>{playing=!playing;playBtn.textContent=playing?'Ⅱ PAUSE':'▶ PLAY';});
+document.getElementById('restart').addEventListener('click',()=>{time=0;playing=true;playBtn.textContent='Ⅱ PAUSE';});
+scrub.addEventListener('input',()=>{time=Number(scrub.value);render(time);});
+speedInput.addEventListener('input',()=>{speed=Number(speedInput.value);document.getElementById('speedVal').textContent=speed.toFixed(1)+'×';});
+document.querySelectorAll('[data-jump]').forEach(b=>b.addEventListener('click',()=>{time=Number(b.dataset.jump);playing=false;playBtn.textContent='▶ PLAY';render(time);}));
+recordBtn.addEventListener('click',()=>{
+ if(recording){recorder.stop();return;}
+ if(!canvas.captureStream||!window.MediaRecorder){recordHint.textContent='Canvas recording is not supported in this browser.';return;}
+ const stream=canvas.captureStream(30),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+ try{chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+ recorder.onstop=()=>{const blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='RG-character-actions.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);recording=false;recordBtn.textContent='● RECORD WEBM';recordHint.textContent='WebM saved.'};
+ recorder.start();recording=true;recordBtn.textContent='■ STOP & SAVE';recordHint.textContent='Recording live animation… click stop to save.';}catch(e){recordHint.textContent='Recording failed in this browser.';}
+});
+requestAnimationFrame(tick);
+})();
+</script></body></html>
