@@ -456,5 +456,57 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
     renderer.render(scene,camera);
     document.getElementById("timecode").textContent="00:"+String(Math.floor(elapsed)).padStart(2,"0")+" / 00:12";
   }
+
+  // Lightweight Lemo-inspired director prompt builder. It creates an agent brief;
+  // rendering remains in the existing browser studio or a compatible coding agent.
+  const buildDirectorPromptButton=document.getElementById("build-director-prompt");
+  const copyDirectorPromptButton=document.getElementById("copy-director-prompt");
+  const directorPromptOutput=document.getElementById("director-prompt");
+  const directorHint=document.getElementById("director-hint");
+  buildDirectorPromptButton?.addEventListener("click",()=>{
+    const topic=document.getElementById("film-topic").value.trim();
+    const style=document.getElementById("film-style").value;
+    const duration=document.getElementById("film-duration").value;
+    if(!topic){
+      directorHint.textContent="Pehle film ka topic likhein, phir prompt banayein.";
+      document.getElementById("film-topic").focus();
+      return;
+    }
+    const styleRule=style.startsWith("Lemo-Opuscar")
+      ? "First browse the official Lemo-Opuscar gallery (https://lemomo-ai.github.io/lemo-opuscar/), choose one suitable style, read that style's own guide, and report its name. Do not copy its demo film, characters, exact shots, assets, music or proprietary prompt text."
+      : "Use "+style+" as the consistent visual language throughout the film. Define its palette, materials, line/shape language, composition, motion grammar, transitions and sound direction before animating.";
+    const prompt=[
+      "Act as a cinematic animation director, storyboard artist, camera operator, animator, sound designer and quality-control editor.",
+      "PROJECT: Rahul's Animation Studio — original Hindi short film.",
+      "TOPIC: "+topic,
+      "TARGET DURATION: "+duration+".",
+      "VISUAL STYLE: "+style+".",
+      styleRule,
+      "FORMAT: vertical 9:16, 1080×1920 delivery target, 30 fps; create lightweight previews first for a 4 GB RAM Windows laptop. Keep the current browser-first Three.js/GSAP prototype usable; do not install large local AI models or the full Lemo rendering stack by default.",
+      "PRE-PRODUCTION: write a concise treatment, story arc, character/environment continuity bible, shot list with shot size/angle/movement/duration/purpose, beat sheet, narration, music and sound-cue map, and Hindi caption plan. Ask before full production only if an essential creative decision is missing.",
+      "ANIMATION: use clear start pose, anticipation, main action, contact/weight response, follow-through, settle, secondary motion and readable facial reactions. Give every camera move a story purpose. Keep character proportions, props, lighting and screen direction consistent.",
+      "TIMELINE: use one deterministic timeline for visuals, camera, narration, music, sound effects and captions. Each frame should be reproducible from time alone; seed any procedural randomness.",
+      "AUDIO: natural Hindi narration (hi-IN), character-specific delivery, licensed/original music and foley, duck music under speech. Never clone a real person's voice without permission.",
+      "CAPTIONS: bold, mobile-readable Hindi captions inside the 9:16 safe area, synced to phrases and kept clear of faces/action.",
+      "QUALITY CONTROL: inspect key frames/contact sheets, watch the complete preview with audio, check continuity, hands/props, camera cuts, blank frames, caption timing, clipping and safe margins. Fix issues before delivery.",
+      "DELIVER: treatment, storyboard/shot list, editable scene/source files, preview video, narration/audio assets, SRT captions, credits and exact run/export instructions. Clearly label anything that is a mock-up or not yet implemented.",
+      "LICENSING: create original characters, shots, music and assets. Follow the exact upstream licence for any referenced code or media and retain required attribution."
+    ].join("\n\n");
+    directorPromptOutput.value=prompt;
+    directorHint.textContent="Prompt ready. Copy it into your coding agent; the Lemo gallery link opens the style reference.";
+  });
+  copyDirectorPromptButton?.addEventListener("click",async()=>{
+    const value=directorPromptOutput?.value||"";
+    if(!value){directorHint.textContent="Pehle BUILD DIRECTOR PROMPT dabayein.";return;}
+    try{
+      await navigator.clipboard.writeText(value);
+      directorHint.textContent="Production prompt copied.";
+    }catch(err){
+      directorPromptOutput.focus();directorPromptOutput.select();
+      const copied=document.execCommand("copy");
+      directorHint.textContent=copied?"Production prompt copied.":"Text selected — copy it manually.";
+    }
+  });
+
   replay();requestAnimationFrame(animate);
 })();
