@@ -35,7 +35,29 @@
       <label class="control-label" for="brightness">Light intensity <b id="brightness-value">100%</b></label><input id="brightness" type="range" min="60" max="130" step="5" value="100">
       <div class="inspector-divider"></div><div class="section-kicker">OUTPUT</div><div class="output-card"><div class="output-icon">▶</div><div><b>Live 3D canvas</b><small>WebGL real-time preview</small></div><span class="ready">READY</span></div>
       <button id="record" class="record-button">● &nbsp; RECORD WEBM</button><p class="hint" id="record-hint">Record the live 3D canvas as a WebM video. MP4 conversion is a separate export step.</p>
-      <div class="inspector-divider"></div><div class="section-kicker">HINDI VOICE LAB</div>
+      
+      <div class="inspector-divider"></div>
+      <div class="section-kicker">LEMO-INSPIRED STYLE DIRECTOR</div>
+      <p class="hint">Choose a visual language and build a production brief for your AI coding agent. No heavy renderer or model is installed.</p>
+      <label class="control-label" for="film-topic">Film idea / topic</label>
+      <textarea id="film-topic" rows="3" placeholder="Example: Ek chhota haathi jungle mein apna wazan naapta hai..."></textarea>
+      <label class="control-label" for="film-style">Visual style</label>
+      <select id="film-style" class="voice-select">
+        <option>Madhubani</option><option>Ink Wash (Sumi-e)</option><option>Shadow Puppet (Tholu Bommalata)</option><option>Paper Cut-out</option><option>Stained Glass</option><option>Anime</option><option>Warli</option><option>Blueprint</option><option>Ukiyo-e</option><option>Pahari Miniature</option><option value="Lemo-Opuscar: choose a style from the 99-style gallery">Choose from Lemo-Opuscar's 99-style gallery</option>
+      </select>
+      <label class="control-label" for="film-duration">Target duration</label>
+      <select id="film-duration" class="voice-select">
+        <option>15–20 seconds</option><option selected>30–45 seconds</option><option>60 seconds</option><option>90 seconds</option><option>8–10 minutes</option>
+      </select>
+      <div class="style-director-actions">
+        <button id="build-director-prompt" class="record-button" type="button">✦ BUILD DIRECTOR PROMPT</button>
+        <a class="style-gallery-link" href="https://lemomo-ai.github.io/lemo-opuscar/" target="_blank" rel="noreferrer">EXPLORE 99 LEMO STYLES ↗</a>
+      </div>
+      <label class="control-label" for="director-prompt">Generated production prompt</label>
+      <textarea id="director-prompt" rows="9" readonly placeholder="Your structured director prompt will appear here…"></textarea>
+      <button id="copy-director-prompt" class="small-button copy-prompt-button" type="button">COPY PROMPT</button>
+      <p class="hint" id="director-hint">This creates a ready-to-paste production brief; it does not render a film by itself. See the repository skill for agent workflow.</p>
+<div class="inspector-divider"></div><div class="section-kicker">HINDI VOICE LAB</div>
       <label class="control-label" for="narration-text">Narration script</label>
       <textarea id="narration-text" rows="4" placeholder="Yahan apni Hindi narration likhein...">एक विशाल हाथी धीरे-धीरे जंगल के रास्ते आगे बढ़ा। उसके हर कदम से धरती हल्की-सी कांप उठी।</textarea>
       <label class="control-label" for="voice-select">Available Hindi voice</label>
