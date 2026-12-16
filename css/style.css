@@ -12,3 +12,14 @@
 #audio-file::file-selector-button{background:#12243a;color:#b9d8ef;border:1px solid #29415d;border-radius:6px;padding:7px;margin-right:8px}
 #caption-text{width:100%;border:1px solid #29415d;border-radius:8px;background:#091525;color:#e8f2ff;padding:9px;font-size:11px;margin:4px 0 8px}
 #apply-caption{width:100%;white-space:normal;line-height:1.4}
+
+
+/* Lemo-inspired prompt director */
+#film-topic,#director-prompt{width:100%;border:1px solid #29415d;border-radius:8px;background:#091525;color:#e8f2ff;padding:10px;font:11px/1.55 ui-sans-serif,system-ui,sans-serif;resize:vertical;outline:none}
+#film-topic{min-height:72px}
+#director-prompt{min-height:150px;color:#b9d9ef}
+#film-topic:focus,#director-prompt:focus,.voice-select:focus{border-color:#35d9f5}
+.style-director-actions{display:grid;gap:8px}
+.style-director-actions .record-button{margin-top:8px}
+.style-gallery-link{display:block;text-align:center;text-decoration:none;color:#56dff5;border:1px solid #24516a;background:#0c2033;padding:9px;border-radius:7px;font-size:9px;letter-spacing:.8px}
+.copy-prompt-button{width:100%;margin-top:8px}
